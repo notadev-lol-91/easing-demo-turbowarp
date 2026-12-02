@@ -23,7 +23,7 @@ jobs:
           # zip file path
           input-path: Easing Demo.sb3
           # extract folder path
-          output-path: dist/assets
+          output-path: ./dist/assets
 
       - name: Publish to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
