@@ -25,6 +25,9 @@ jobs:
           # extract folder path
           output-path: /tmp/dist/assets
 
+      - name: Add html and js
+        run: cp -t /tmp/dist ./pages_stuff/index.html ./pages_stuff/script.js
+
       - name: Publish to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:
