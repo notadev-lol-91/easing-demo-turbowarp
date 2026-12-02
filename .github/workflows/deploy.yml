@@ -15,12 +15,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Zip extract
+        # You may pin to the exact commit or the version.
+        # uses: hoatruongdev09/extract-zip-github-action@dd1eb7883f2792b2baeb525abd0471439e1c6a4e
+        uses: hoatruongdev09/extract-zip-github-action@v1.2
         with:
-          node-version: 20
-
-      - name: Package project
-        run: npx turbowarp-packager-cli --input Easing\ Demo.sb3 --output dist --settings turbowarp-packager-settings.json
+          # zip file path
+          input-path: Easing Demo.sb3
+          # extract folder path
+          output-path: dist/assets
 
       - name: Publish to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
@@ -28,3 +31,4 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
           publish_dir: dist
+
